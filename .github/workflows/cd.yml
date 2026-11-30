@@ -9,6 +9,9 @@ jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
+    permissions:
+          contents: 'read'
+          id-token: 'write'
 
     steps:
       - name: Check out code
@@ -22,13 +25,6 @@ jobs:
       - name: Build app
         run: ./scripts/buildprod.sh
 
-    job_id:
-      - name: Setup gcloud
-      permissions:
-        contents: 'read'
-        id-token: 'write'
-
-      steps:
       - id: 'auth'
         uses: 'google-github-actions/auth@v2'
         with:
